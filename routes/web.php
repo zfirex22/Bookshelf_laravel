@@ -20,5 +20,13 @@ Route::get('/libri/{id}', fn (int $id) => "Libro $id")
     ->whereNumber('id');
 
 // 2.4 rotte con nome
-Route::get('/info', fn () => 'Bookshelf - corso Full Stack')
-    ->name('info');
+Route::get('/info', function () {
+     return view("info");})->name('info');
+
+Route::get("/anno/{anno}", fn (int $anno) => "Libri del $anno")->name("anno");
+
+Route::get("/cerca/{testo?}", fn ($testo) => "Hai cercato: $testo");
+
+Route::get("/libro-del-giorno", function () {
+    return view("libro", ['titolo' => 'Il barone rampante', 'autore' => 'Italo Calvino', 'anno' => 1957]);
+})->name("libro");
