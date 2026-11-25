@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Loan;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -36,9 +37,5 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-
-    public function loans(): HasMany
-    {
-        return $this->hasMany(Loan::class);
-    }
 }
+
