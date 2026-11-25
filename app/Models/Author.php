@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
 
 #[Fillable(['first_name', 'last_name', 'nationality', 'birth_year'])]
 class Author extends Model
@@ -26,4 +29,17 @@ class Author extends Model
             get: fn () => "{$this->first_name} {$this->last_name}",
         );
     }
+    protected function bookTitles(): Attribute
+{
+    return Attribute::make(
+        get: fn () => $this->books->pluck('title')->join(', '),
+    );
+}
+
+    #[Scope]
+    protected function italian(Builder $query): void
+    {
+        $query->where("nationality", "italiana");
+    }
+
 }

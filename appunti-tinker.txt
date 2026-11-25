@@ -1,0 +1,29 @@
+9.1
+1. book::count()  -(30)- , genre::count()  -(7)-
+2. Book::where("year", "<", 1960)->orderby("year")->get()
+3. $libro = Book::find(8)  , $libro->genre->name  ,  $libro->authors->first()->full_name; 
+4. genre::create(["name" => "Fantasy"]) , genre::where("name","Fantasy")->delete()
+5.  Illuminate\Database\UniqueConstraintViolationException  SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'Fantasy' for key 'genres_name_unique' (Connection: mariadb, Host: 127.0.0.1, Port: 3306, Database: bookshelf_laravel, SQL: insert into `genres` (`name`, `updated_at`, `created_at`) values (Fantasy, 2026-11-25 14:39:39, 2026-11-25 14:39:39))
+
+9.2
+1. Book::find(4)->is_long` (true)
+2.Book::publishedBetween(1960, 1970)->pluck('title')
+3.Author::italian()->count()  (9)
+
+9.3
+1. $autore = Author::where("first_name", "Italo")->where("last_name", "Calvino")->first(),  $autore->books->pluck("title")
+2. $book = Book::where("title", "il nome della rosa")->first() , $book->Genre->name
+3. $giallo = Genre::where("name", "Giallo")->first(), Book::where("genre_id", $giallo->id)->count()
+4. $libro = Book::find(1) , $libro->authors()->attach(2), $libro->authors()->detach(2)
+5. $libro = Book::find(5) ,$genere = Genre::find(2), $libro->genre()->associate($genere), $libro->save()
+
+9.4
+1. Loan::create(["user_id" => 1, "book_id" => 1, "loaned_at" => now()]), User::first()->loans->first()->book->title
+2.
+3.Loan::create(["user_id" => 1, "book_id" => 1, "loaned_at" => now()]), User::first()->loans->first()->book->title
+
+9.5
+1.
+2.
+3. Loan::wherenotnull("returned_at")->count() 
+4.

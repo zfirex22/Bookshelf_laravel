@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Author;
 use App\Models\Book;
 use App\Models\User;
+use App\Models\Loan;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -25,5 +26,6 @@ class DatabaseSeeder extends Seeder
         Author::factory(5)
             ->has(Book::factory(3))   // ogni autore con 3 libri (riempie la pivot)
             ->create();
+        Loan::factory(20)->create();
     }
 }
