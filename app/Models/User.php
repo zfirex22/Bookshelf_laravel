@@ -18,6 +18,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    //relazioni
+    public function loans(): HasMany
+    {
+        return $this->hasMany(Loan::class);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

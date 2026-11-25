@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -12,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\Loan;
 
 /**
  * Mass assignment: solo questi campi si possono riempire con
@@ -51,10 +51,6 @@ class Book extends Model
         return $this->belongsToMany(Author::class);
     }
 
-    public function loans(): HasMany
-    {
-        return $this->hasMany(Loan::class);
-    }
 
     // ---------------- Query scope ----------------
 
@@ -76,17 +72,24 @@ class Book extends Model
         });
     }
 
-    protected function isLong() : Attribute
-    {
-        return Attribute::make(
-            get: fn () => ($this->pages > 400)
-        );
+    // ---------------- Esercizi del giorno 9 ----------------
 
+    // 9.2 accessor: $book->is_long
+    protected function isLong(): Attribute
+    {
+        return Attribute::make(get: fn () => $this->pages > 400);
     }
 
+    // 9.2 scope: Book::publishedBetween(1960, 1970)
     #[Scope]
     protected function publishedBetween(Builder $query, int $from, int $to): void
     {
-        $query->whereBetween("year",[$from, $to]);
+        $query->whereBetween('year', [$from, $to]);
+    }
+
+    // 9.4
+    public function loans(): HasMany
+    {
+        return $this->hasMany(Loan::class);
     }
 }

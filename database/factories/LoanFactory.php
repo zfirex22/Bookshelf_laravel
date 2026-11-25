@@ -2,33 +2,29 @@
 
 namespace Database\Factories;
 
-use App\Models\Loan;
-use App\Models\User;
 use App\Models\Book;
-use DateTime;
-use DateTimeImmutable;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Validation\Rules\Date as RulesDate;
 
 /**
- * @extends Factory<Loan>
+ * Esercizio 9.5
+ * @extends Factory<\App\Models\Loan>
  */
 class LoanFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
-        return [
-            "user_id" => User::factory(),
-            "book_id" => Book::factory(),
-            "loaned_at" => fake()->dateTimeBetween("-6 months"),
-            "returned_at" => fake()->boolean(70) ? date("Y/m/d") : null,
+        $prestito = fake()->dateTimeBetween('-6 months');
 
+        return [
+            'user_id' => fn () => User::inRandomOrder()->value('id'),
+            'book_id' => fn () => Book::inRandomOrder()->value('id'),
+            'loaned_at' => $prestito,
+            // nel 70% dei casi restituito entro 30 giorni dal prestito, altrimenti ancora aperto
+            'returned_at' => fake()->boolean(70)
+                ? fake()->dateTimeBetween($prestito, (clone $prestito)->modify('+30 days'))
+                : null,
         ];
+        //N.B. clone serve per creare una copia serparata in memoria di prestito
     }
 }

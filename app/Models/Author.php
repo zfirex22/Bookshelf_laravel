@@ -29,17 +29,12 @@ class Author extends Model
             get: fn () => "{$this->first_name} {$this->last_name}",
         );
     }
-    protected function bookTitles(): Attribute
-{
-    return Attribute::make(
-        get: fn () => $this->books->pluck('title')->join(', '),
-    );
-}
 
+    // 9.2 scope: Author::italian()->count()
     #[Scope]
     protected function italian(Builder $query): void
     {
-        $query->where("nationality", "italiana");
+        $query->where('nationality', 'italiana');
     }
-
+    //Author::italian()->count()
 }
