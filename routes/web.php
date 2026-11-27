@@ -1,35 +1,34 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('books.index'));
 
-Route::get('/books', [BookController::class, 'index'])->name('books.index');
-Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
-
+// Pagine pubbliche
+Route::get('/books', [BookController::class, 'index'])
+    ->name('books.index')
+    ->middleware('tempo');                   // il middleware di prova (bootstrap/app.php)
 Route::get('/authors', [AuthorController::class, 'index'])->name('authors.index');
 Route::get('/authors/{author}', [AuthorController::class, 'show'])->name('authors.show');
 
-// 8.2
-// int nel parametro agisce come un normale casting php quindi se anno è una stringa viene sollevato l'errore 500 perchè è un errore php sul server
-Route::get('/anno/{anno}', fn (int $anno) => "Libri del $anno")
-    ->whereNumber('anno') //viene eseguito quando viene valutata la rotta. Se anno non è numerico la rotta viene saltata e se non ce n'è un'altra che corrisponde da errore 204
-    ->name('anno');
+// Solo per chi NON e' loggato
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');   // il nome "login" serve al middleware auth
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-Route::get('/cerca/{testo?}', fn (?string $testo = null) =>
-    $testo ? "Hai cercato: $testo" : 'Scrivi qualcosa da cercare');
+// Solo per chi e' loggato
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// 2.4 rotte con nome
-Route::get('/info', function () {
-     return view("info");})->name('info');
+    // Le 5 rotte del resource che modificano dati: create, store, edit, update, destroy
+    Route::resource('books', BookController::class)->except(['index', 'show']);
+});
 
-Route::get("/anno/{anno}", fn (int $anno) => "Libri del $anno")->name("anno");
-
-Route::get("/cerca/{testo?}", fn ($testo) => "Hai cercato: $testo");
-
-Route::get("/libro-del-giorno", function () {
-    return view("libro", ['titolo' => 'Il barone rampante', 'autore' => 'Italo Calvino', 'anno' => 1957]);
-})->name("libro");
-
+// Dichiarata DOPO books/create, altrimenti "create" verrebbe letto come {book}
+Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
