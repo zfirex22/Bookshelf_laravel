@@ -25,16 +25,23 @@ class BookController extends Controller
 {
     public function index(Request $request): View
     {
+        $q = $request->query('q');
+        $genreId = $request->query('genre');
+
+
         $books = Book::query()
             ->with(['authors', 'genre'])
-            ->search($request->query('q'))
+            ->search($q)
+            ->when($genreId, fn($query, $id) => $query->where('genre_id', $id))
             ->orderBy('title')
             ->paginate(10)
             ->withQueryString();
 
+
         return view('books.index', [
-            'books' => $books,
-            'q'     => $request->query('q'),
+            'books'  => $books,
+            'genres' => Genre::orderBy('name')->get(),
+            'q'      => $q,
         ]);
     }
 
