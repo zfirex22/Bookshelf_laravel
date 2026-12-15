@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     libzip-dev \
     libxml2-dev \
-    libcurl4-openssl-dev \
+    libonig-dev \
     unzip \
     git \
     && docker-php-ext-install \
@@ -31,6 +31,7 @@ RUN apt-get update && apt-get install -y \
     zip \
     dom \
     && rm -rf /var/lib/apt/lists/*
+
 
 # Installazione Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
