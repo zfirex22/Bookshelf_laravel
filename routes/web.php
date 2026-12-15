@@ -9,8 +9,7 @@ Route::get('/', fn () => redirect()->route('books.index'));
 
 // Pagine pubbliche
 Route::get('/books', [BookController::class, 'index'])
-    ->name('books.index')
-    ->middleware('tempo');                   // il middleware di prova (bootstrap/app.php)
+    ->name('books.index');                   // il middleware di prova (bootstrap/app.php)
 Route::get('/authors', [AuthorController::class, 'index'])->name('authors.index');
 Route::get('/authors/{author}', [AuthorController::class, 'show'])->name('authors.show');
 

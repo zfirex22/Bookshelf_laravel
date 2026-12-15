@@ -39,6 +39,12 @@ class BookRequest extends FormRequest
             'title.required'      => 'Il titolo è obbligatorio.',
             'isbn.unique'         => 'ISBN già presente.',
             'author_ids.required' => 'Scegli almeno un autore.',
+            "year.integer" => "L'anno deve essere un numero",
+            "year.min" => "Anno minimo: 1450",
+            "year.max" => "Anno non ammesso",
+            "pages.integer" => "Le pagine devono essere un numero",
+            "pages.min" => "Minimo 1 pagina",
+            "isbn.digits" => "ISBN deve essere di 13 caratteri",
         ];
     }
 }

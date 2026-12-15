@@ -1,5 +1,12 @@
 {{-- Campi comuni a create ed edit, inclusi con @include('books._form') --}}
-@csrf
+
+@if ($errors->any())
+    <ul>
+        @foreach ($errors->all() as $error)
+            <li class="error">{{$error}}</li>
+        @endforeach
+        @endif
+    </ul>
 
 <label>Titolo
     <input type="text" name="title" value="{{ old('title', $book->title) }}">
@@ -33,3 +40,18 @@
 </label>
 
 {{-- Anno, pagine e ISBN: esercizio 11.1 --}}
+
+<label>Anno
+    <input type="number" name="year" value="{{ old('year', $book->year) }}" min="1450">
+    @error('year') <span class="error">{{ $message }}</span> @enderror
+</label>
+
+<label>Pagine
+    <input type="number" name="pages" value="{{ old('pages', $book->pages) }}">
+    @error('pages') <span class="error">{{ $message }}</span> @enderror
+</label>
+
+<label>ISBN (13 caratteri)
+    <input type="text" name="isbn" value="{{ old('isbn', $book->isbn) }}">
+    @error('isbn') <span class="error">{{ $message }}</span> @enderror
+</label>
