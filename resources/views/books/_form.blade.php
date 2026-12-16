@@ -55,3 +55,15 @@
     <input type="text" name="isbn" value="{{ old('isbn', $book->isbn) }}">
     @error('isbn') <span class="error">{{ $message }}</span> @enderror
 </label>
+
+<label>Copertina (facoltativa)
+    <input type="file" name="cover" accept="image/jpeg,image/png,image/webp">
+    @error('cover') <span class="error">{{ $message }}</span> @enderror
+</label>
+
+@if ($book->cover_path)
+    <p>
+        Copertina attuale:<br>
+        <img src="{{ asset('storage/' . $book->cover_path) }}" alt="Copertina di {{ $book->title }}" class="cover">
+    </p>
+@endif

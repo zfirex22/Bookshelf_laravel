@@ -1,5 +1,6 @@
 <x-layout :title="'Modifica: ' . $book->title">
-    <form method="POST" action="{{ route('books.update', $book) }}" class="stack">
+    <form method="POST" action="{{ route('books.update', $book) }}" class="stack" enctype="multipart/form-data">
+        @csrf
         @method('PUT')   {{-- i form conoscono solo GET e POST: aggiunge il campo nascosto _method=PUT --}}
         @include('books._form')
         <button type="submit">Aggiorna</button>

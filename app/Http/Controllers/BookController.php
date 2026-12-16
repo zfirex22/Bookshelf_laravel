@@ -8,6 +8,7 @@ use App\Models\Book;
 use App\Models\Genre;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
@@ -27,21 +28,48 @@ class BookController extends Controller
     {
         $q = $request->query('q');
         $genreId = $request->query('genre');
-
+        $sort = $request->query('sort');
 
         $books = Book::query()
             ->with(['authors', 'genre'])
             ->search($q)
-            ->when($genreId, fn($query, $id) => $query->where('genre_id', $id))
-            ->orderBy('title')
-            ->paginate(10)
+            ->when($genreId, fn ($query, $id) => $query->where('genre_id', $id))
+            ->when($sort === 'recent', fn ($query) => $query->orderByDesc('year')->orderBy('title'))
+            ->when($sort === 'oldest', fn ($query) => $query->orderBy('year')->orderBy('title'))
+            ->when(! in_array($sort, ['recent', 'oldest'], true), fn ($query) => $query->orderBy('title'))
+            ->paginate(12)
             ->withQueryString();
-
 
         return view('books.index', [
             'books'  => $books,
             'genres' => Genre::orderBy('name')->get(),
             'q'      => $q,
+            'sort'   => $sort,
+        ]);
+    }
+
+    public function mine(Request $request): View
+    {
+        $q = $request->query('q');
+        $genreId = $request->query('genre');
+        $sort = $request->query('sort');
+
+        $books = Book::query()
+            ->with(['authors', 'genre'])
+            ->where('user_id', $request->user()->id)
+            ->search($q)
+            ->when($genreId, fn ($query, $id) => $query->where('genre_id', $id))
+            ->when($sort === 'recent', fn ($query) => $query->orderByDesc('year')->orderBy('title'))
+            ->when($sort === 'oldest', fn ($query) => $query->orderBy('year')->orderBy('title'))
+            ->when(! in_array($sort, ['recent', 'oldest'], true), fn ($query) => $query->orderBy('title'))
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('books.mine', [
+            'books' => $books,
+            'genres' => Genre::orderBy('name')->get(),
+            'q' => $q,
+            'sort' => $sort,
         ]);
     }
 
@@ -59,8 +87,13 @@ class BookController extends Controller
     {
         $data = $request->validated();                     // solo i campi validati, mai $request->all()
 
-        $book = new Book($data);                           // assegna solo le colonne fillable
+        $book = new Book(collect($data)->except('cover')->all()); // cover non Ã¨ fillable: la gestiamo noi
         $book->user_id = $request->user()->id;             // il libro appartiene a chi lo inserisce
+
+        if ($request->hasFile('cover')) {
+            $book->cover_path = $request->file('cover')->store('covers', 'public');
+        }
+
         $book->save();
         $book->authors()->sync($data['author_ids']);       // scrive nella pivot author_book
 
@@ -92,7 +125,15 @@ class BookController extends Controller
         $this->authorizeOwner($book);
 
         $data = $request->validated();
-        $book->fill($data);
+
+        if ($request->hasFile('cover')) {
+            if ($book->cover_path) {
+                Storage::disk('public')->delete($book->cover_path);
+            }
+            $book->cover_path = $request->file('cover')->store('covers', 'public');
+        }
+
+        $book->fill(collect($data)->except('cover')->all());
         $book->save();
         $book->authors()->sync($data['author_ids']);
 
@@ -102,6 +143,10 @@ class BookController extends Controller
     public function destroy(Book $book): RedirectResponse
     {
         $this->authorizeOwner($book);
+
+        if ($book->cover_path) {
+            Storage::disk('public')->delete($book->cover_path);
+        }
 
         $book->delete();   // le righe in author_book spariscono per il cascadeOnDelete
 
@@ -118,3 +163,4 @@ class BookController extends Controller
         );
     }
 }
+

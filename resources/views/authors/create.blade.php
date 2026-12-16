@@ -1,0 +1,47 @@
+<x-layout title="Nuovo autore">
+    <form method="POST" action="{{ route('authors.store') }}" class="stack" enctype="multipart/form-data">
+        @csrf
+
+        <label>
+            Nome
+            <input type="text" name="first_name" value="{{ old('first_name', $author->first_name) }}" required>
+        </label>
+        @error('first_name')
+            <p class="error">{{ $message }}</p>
+        @enderror
+
+        <label>
+            Cognome
+            <input type="text" name="last_name" value="{{ old('last_name', $author->last_name) }}" required>
+        </label>
+        @error('last_name')
+            <p class="error">{{ $message }}</p>
+        @enderror
+
+        <label>
+            Nazionalità
+            <input type="text" name="nationality" value="{{ old('nationality', $author->nationality) }}">
+        </label>
+        @error('nationality')
+            <p class="error">{{ $message }}</p>
+        @enderror
+
+        <label>
+            Anno di nascita
+            <input type="number" name="birth_year" value="{{ old('birth_year', $author->birth_year) }}" min="0" max="{{ date('Y') }}">
+        </label>
+        @error('birth_year')
+            <p class="error">{{ $message }}</p>
+        @enderror
+
+        <label>
+            Icona (facoltativa)
+            <input type="file" name="icon" accept="image/jpeg,image/png,image/webp">
+        </label>
+        @error('icon')
+            <p class="error">{{ $message }}</p>
+        @enderror
+
+        <button type="submit">Salva autore</button>
+    </form>
+</x-layout>

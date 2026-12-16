@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 
-#[Fillable(['first_name', 'last_name', 'nationality', 'birth_year'])]
+#[Fillable(['first_name', 'last_name', 'nationality', 'birth_year', 'icon_path'])]
 class Author extends Model
 {
     use HasFactory;
