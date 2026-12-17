@@ -2,8 +2,10 @@
     <form method="POST" action="{{ route('authors.store') }}" class="stack" enctype="multipart/form-data">
         @csrf
 
+        <p class="form-hint">I campi contrassegnati con * sono obbligatori.</p>
+
         <label>
-            Nome
+            Nome <span class="required" title="Obbligatorio">*</span>
             <input type="text" name="first_name" value="{{ old('first_name', $author->first_name) }}" required>
         </label>
         @error('first_name')
@@ -11,10 +13,18 @@
         @enderror
 
         <label>
-            Cognome
+            Cognome <span class="required" title="Obbligatorio">*</span>
             <input type="text" name="last_name" value="{{ old('last_name', $author->last_name) }}" required>
         </label>
         @error('last_name')
+            <p class="error">{{ $message }}</p>
+        @enderror
+
+        <label>
+            Descrizione
+            <textarea name="description" rows="4">{{ old('description', $author->description) }}</textarea>
+        </label>
+        @error('description')
             <p class="error">{{ $message }}</p>
         @enderror
 
@@ -35,7 +45,7 @@
         @enderror
 
         <label>
-            Icona (facoltativa)
+            Icona
             <input type="file" name="icon" accept="image/jpeg,image/png,image/webp">
         </label>
         @error('icon')

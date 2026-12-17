@@ -9,10 +9,10 @@
     <title>{{ $title }} - Bookshelf</title>
     <style>
         :root {
-            --nav: #0B2E63; --bg: #EAF0F8; --title: #0B2E63; --title-line: #FFC94A;
-            --card: #FFFFFF; --btn: #174A85; --accent: #FFC94A;
+            --nav: #0B2E63; --bg: #FAFAF7; --title: #0B2E63; --title-line: #E5AD32;
+            --card: #FFFFFF; --btn: #245EA6; --accent: #E5AD32;
             --badge-bg: #FFF3D6; --badge-text: #946200; --text-muted: #52647B; --border: #DCE5F0;
-            --gold: #ffd166;
+            --gold: #E5AD32;
         }
         * { box-sizing: border-box; }
         body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: var(--bg); }
@@ -25,7 +25,7 @@
         nav.nav-right { display: flex; align-items: center; gap: .8rem; margin-left: auto; }
         nav.nav-right a { margin-right: 0; }
         nav.nav-right button { background: var(--accent); color: var(--nav); font-weight: 700; border-radius: 999px; }
-        nav.nav-right button:hover { background: #ffd86b; }
+        nav.nav-right button:hover { background: #F0C46B; }
         main { max-width: 1280px; margin: 1.5rem auto; padding: 0 1.5rem; }
         .page-main { min-width: 0; }
         h1, h2, h3 { color: var(--title); }
@@ -37,39 +37,52 @@
         form.stack { display: grid; gap: .8rem; max-width: 520px; }
         form.inline { display: inline; }
         label { display: grid; gap: .25rem; font-weight: 600; }
-        input, select, button { font: inherit; padding: .45rem .6rem; }
+        input, select, textarea, button { font: inherit; padding: .45rem .6rem; }
         button, .btn { cursor: pointer; background: var(--btn); color: #fff; border: 0; border-radius: 4px;
                        padding: .45rem .9rem; text-decoration: none; display: inline-block; }
         .btn-danger { background: #b00020; }
         .error { color: #b00020; font-weight: 400; margin: 0; }
+        .required { color: #b00020; }
+        .form-hint { margin: 0; font-size: .9rem; color: var(--text-muted); }
         .flash { padding: .6rem .8rem; border-radius: 4px; background: #e3f2e6; }
         .cover { width: 120px; }
         .mini { width: 40px; height: 56px; object-fit: cover; }
         .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
         .book-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
-                     display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+                     display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,.08), 0 1px 3px rgba(46,78,133,.04); }
         .book-card > a, .author-card > a { text-decoration: none; color: inherit; display: block; }
-        .book-card-cover { width: 100%; height: 240px; object-fit: cover; background: #e9edf3; display: block; }
+        .book-card-cover { width: 100%; height: 240px; object-fit: cover; background: #DCE7F5; display: block; }
         .book-card-cover.placeholder { display: flex; align-items: center; justify-content: center; color: var(--text-muted);
                                        font-size: .95rem; }
         .author-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
                        display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
-        .author-icon-img { width: 100%; height: 180px; object-fit: cover; display: block; background: #e9edf3; }
+        .author-icon-img { width: 100%; height: 180px; object-fit: cover; display: block; background: #DCE7F5; }
         .author-icon-placeholder { width: 100%; height: 180px; display: flex; align-items: center; justify-content: center;
                                    background: var(--nav); color: var(--gold); font-size: 2.5rem; font-weight: 800; }
         .author-card-body { padding: .8rem; display: flex; flex-direction: column; gap: .35rem; }
         .author-card-name { font-size: 1rem; color: var(--title); text-decoration: none; font-weight: 700; }
         .author-card-name:hover { text-decoration: underline; }
-        .author-detail-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .detail-panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+                        padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,.05); margin-bottom: 1.5rem; }
+        .author-detail-header { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
         .author-detail-icon { flex: 0 0 100px; width: 100px; height: 100px; border-radius: 50%; overflow: hidden; }
         .author-detail-icon .author-icon-img, .author-detail-icon .author-icon-placeholder { width: 100%; height: 100%; }
         .author-detail-icon .author-icon-placeholder { font-size: 2rem; }
+        .author-detail-identity { flex: 1 1 180px; min-width: 0; }
+        .author-detail-identity h2 { margin: 0 0 .4rem; }
+        .author-description-box { flex: 1 1 300px; min-width: 0; background: #f8fafd; border: 1px solid var(--border);
+                                  border-radius: 8px; padding: .8rem 1rem; }
+        .author-description-box h3 { margin: 0 0 .35rem; font-size: .95rem; }
+        .author-description-box p { margin: 0; color: var(--text-muted); line-height: 1.5; white-space: pre-line; }
+        .page-actions { display: flex; justify-content: flex-end; align-items: center; gap: .6rem;
+                        margin-top: 1.5rem; flex-wrap: wrap; }
         .book-detail { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
         .book-detail-cover { flex: 0 0 220px; }
         .book-detail-cover-img { width: 220px; max-height: 330px; object-fit: cover; border-radius: 8px; }
         .book-detail-cover-placeholder { width: 220px; height: 300px; display: flex; align-items: center; justify-content: center;
-                                         background: #e9edf3; color: var(--text-muted); border-radius: 8px; }
+                                         background: #DCE7F5; color: var(--text-muted); border-radius: 8px; }
         .book-detail-info { flex: 1; min-width: 260px; }
+        .book-detail-info a.btn, .book-detail-info a.btn:visited { color: #fff; }
         .book-card-body { padding: .8rem; display: flex; flex-direction: column; gap: .35rem; }
         .book-card-title { font-size: 1rem; margin: 0; color: var(--title); text-decoration: none; font-weight: 700; }
         .book-card-title:hover { text-decoration: underline; }
@@ -83,7 +96,7 @@
                     border: 1px solid var(--border); border-radius: 7px; background: var(--card); color: var(--btn); text-decoration: none;
                     font-weight: 700; font-size: 1.05rem; }
         .page-btn:hover { background: #eef4fb; }
-        .page-btn.active { background: var(--gold); color: var(--blue-dark); border-color: var(--gold); }
+        .page-btn.active { background: var(--gold); color: var(--nav); border-color: var(--gold); }
         .page-btn.disabled { color: #999; background: #f3f5f8; }
 
         .page-layout { display: flex; gap: 1.5rem; align-items: flex-start; }
@@ -122,6 +135,9 @@
             .page-layout { flex-direction: column; }
             .page-filters { width: 100%; flex: none; }
             .book-detail { flex-direction: column; }
+            .author-detail-header { flex-direction: column; align-items: stretch; }
+            .author-detail-icon { flex: 0 0 auto; }
+            .author-description-box { width: 100%; }
             .author-books-header { flex-direction: column; align-items: stretch; }
             .search-bar-inline { flex: 1 1 auto; }
         }
@@ -131,7 +147,7 @@
         /* Chat assistente */
         .chat-launcher { position: fixed; right: 1.2rem; bottom: 1.2rem; display: flex; align-items: center;
                          gap: .6rem; z-index: 1000; }
-        .chat-label { background: var(--gold); color: var(--blue-dark); padding: .5rem .85rem; border-radius: 999px;
+        .chat-label { background: var(--gold); color: var(--nav); padding: .5rem .85rem; border-radius: 999px;
                       font-size: .9rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
         .chat-fab { width: 58px; height: 58px;
                     border-radius: 50%; border: 0; background: var(--nav); color: #fff; font-size: 1.6rem;

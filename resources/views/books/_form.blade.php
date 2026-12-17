@@ -5,15 +5,17 @@
         @foreach ($errors->all() as $error)
             <li class="error">{{$error}}</li>
         @endforeach
-        @endif
+    @endif
     </ul>
 
-<label>Titolo
+<p class="form-hint">I campi contrassegnati con * sono obbligatori.</p>
+
+<label>Titolo <span class="required" title="Obbligatorio">*</span>
     <input type="text" name="title" value="{{ old('title', $book->title) }}">
     @error('title') <span class="error">{{ $message }}</span> @enderror
 </label>
 
-<label>Autori (Ctrl/Cmd per sceglierne piu' di uno)
+<label>Autori <span class="required" title="Obbligatorio">*</span> (Ctrl/Cmd per sceglierne piu' di uno)
     @php
         $selected = old('author_ids', $book->exists ? $book->authors->pluck('id')->all() : []);
     @endphp
@@ -56,7 +58,7 @@
     @error('isbn') <span class="error">{{ $message }}</span> @enderror
 </label>
 
-<label>Copertina (facoltativa)
+<label>Copertina
     <input type="file" name="cover" accept="image/jpeg,image/png,image/webp">
     @error('cover') <span class="error">{{ $message }}</span> @enderror
 </label>

@@ -31,25 +31,26 @@ class AuthorController extends Controller
 
     public function create(): View
     {
-        return view('authors.create', ['author' => new Author()]);
+        return view('authors.create', ['author' => new Author]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'first_name'  => ['required', 'string', 'max:60'],
-            'last_name'   => ['required', 'string', 'max:60'],
+            'first_name' => ['required', 'string', 'max:60'],
+            'last_name' => ['required', 'string', 'max:60'],
+            'description' => ['nullable', 'string', 'max:2000'],
             'nationality' => ['nullable', 'string', 'max:40'],
-            'birth_year'  => ['nullable', 'integer', 'min:0', 'max:'.date('Y')],
-            'icon'        => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'birth_year' => ['nullable', 'integer', 'min:0', 'max:'.date('Y')],
+            'icon' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
             'first_name.required' => 'Il nome è obbligatorio.',
-            'last_name.required'  => 'Il cognome è obbligatorio.',
-            'birth_year.integer'  => 'L\'anno di nascita deve essere un numero.',
-            'birth_year.max'      => 'L\'anno di nascita non è valido.',
-            'icon.image'          => 'L\'icona deve essere un\'immagine.',
-            'icon.mimes'          => 'L\'icona deve essere in formato JPG, PNG o WEBP.',
-            'icon.max'            => 'L\'icona non può superare i 2 MB.',
+            'last_name.required' => 'Il cognome è obbligatorio.',
+            'birth_year.integer' => 'L\'anno di nascita deve essere un numero.',
+            'birth_year.max' => 'L\'anno di nascita non è valido.',
+            'icon.image' => 'L\'icona deve essere un\'immagine.',
+            'icon.mimes' => 'L\'icona deve essere in formato JPG, PNG o WEBP.',
+            'icon.max' => 'L\'icona non può superare i 2 MB.',
         ]);
 
         $author = new Author(collect($data)->except('icon')->all());
@@ -87,19 +88,20 @@ class AuthorController extends Controller
     public function update(Request $request, Author $author): RedirectResponse
     {
         $data = $request->validate([
-            'first_name'  => ['required', 'string', 'max:60'],
-            'last_name'   => ['required', 'string', 'max:60'],
+            'first_name' => ['required', 'string', 'max:60'],
+            'last_name' => ['required', 'string', 'max:60'],
+            'description' => ['nullable', 'string', 'max:2000'],
             'nationality' => ['nullable', 'string', 'max:40'],
-            'birth_year'  => ['nullable', 'integer', 'min:0', 'max:'.date('Y')],
-            'icon'        => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'birth_year' => ['nullable', 'integer', 'min:0', 'max:'.date('Y')],
+            'icon' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
             'first_name.required' => 'Il nome è obbligatorio.',
-            'last_name.required'  => 'Il cognome è obbligatorio.',
-            'birth_year.integer'  => 'L\'anno di nascita deve essere un numero.',
-            'birth_year.max'      => 'L\'anno di nascita non è valido.',
-            'icon.image'          => 'L\'icona deve essere un\'immagine.',
-            'icon.mimes'          => 'L\'icona deve essere in formato JPG, PNG o WEBP.',
-            'icon.max'            => 'L\'icona non può superare i 2 MB.',
+            'last_name.required' => 'Il cognome è obbligatorio.',
+            'birth_year.integer' => 'L\'anno di nascita deve essere un numero.',
+            'birth_year.max' => 'L\'anno di nascita non è valido.',
+            'icon.image' => 'L\'icona deve essere un\'immagine.',
+            'icon.mimes' => 'L\'icona deve essere in formato JPG, PNG o WEBP.',
+            'icon.max' => 'L\'icona non può superare i 2 MB.',
         ]);
 
         if ($request->hasFile('icon')) {

@@ -1,35 +1,30 @@
 <x-layout :title="$author->full_name">
-    <div class="author-detail-header">
-        <div class="author-detail-icon">
-            @if ($author->icon_path)
-                <img src="{{ asset('storage/' . $author->icon_path) }}" alt="Icona di {{ $author->full_name }}" class="author-icon-img">
-            @else
-                <div class="author-icon-placeholder">{{ $author->first_name[0] }}{{ $author->last_name[0] }}</div>
-            @endif
-        </div>
+    <section class="detail-panel author-detail-panel">
+        <div class="author-detail-header">
+            <div class="author-detail-icon">
+                @if ($author->icon_path)
+                    <img src="{{ asset('storage/' . $author->icon_path) }}" alt="Icona di {{ $author->full_name }}" class="author-icon-img">
+                @else
+                    <div class="author-icon-placeholder">{{ $author->first_name[0] }}{{ $author->last_name[0] }}</div>
+                @endif
+            </div>
 
-        <div>
-            <h2 style="margin:0">{{ $author->full_name }}</h2>
-            @if ($author->nationality)
-                <span class="book-badge">{{ $author->nationality }}</span>
-            @endif
-            @if ($author->birth_year)
-                <p class="book-meta">Nato nel: {{ $author->birth_year }}</p>
-            @endif
+            <div class="author-detail-identity">
+                <h2>{{ $author->full_name }}</h2>
+                @if ($author->nationality)
+                    <span class="book-badge">{{ $author->nationality }}</span>
+                @endif
+                @if ($author->birth_year)
+                    <p class="book-meta">Nato nel: {{ $author->birth_year }}</p>
+                @endif
+            </div>
 
-            @auth
-                <p style="margin-top:.6rem">
-                    <a class="btn" href="{{ route('authors.edit', $author) }}">Modifica</a>
-                    <form method="POST" action="{{ route('authors.destroy', $author) }}" class="inline"
-                          onsubmit="return confirm('Eliminare questo autore?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn-danger">Elimina</button>
-                    </form>
-                </p>
-            @endauth
+            <div class="author-description-box">
+                <h3>Descrizione</h3>
+                <p>{{ $author->description ?: 'Nessuna descrizione disponibile.' }}</p>
+            </div>
         </div>
-    </div>
+    </section>
 
     <div class="author-books-header">
         <h3>Libri di {{ $author->full_name }}</h3>
@@ -50,4 +45,16 @@
             <p>Nessun libro.</p>
         @endforelse
     </div>
+
+    @auth
+        <div class="page-actions">
+            <a class="btn" href="{{ route('authors.edit', $author) }}">Modifica</a>
+            <form method="POST" action="{{ route('authors.destroy', $author) }}" class="inline"
+                  onsubmit="return confirm('Eliminare questo autore?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn-danger">Elimina</button>
+            </form>
+        </div>
+    @endauth
 </x-layout>
