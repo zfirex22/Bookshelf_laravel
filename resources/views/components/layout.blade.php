@@ -54,8 +54,10 @@
         header a, header span { color: #F7F4EE; text-decoration: none; margin-right: 1.25rem; font-size: .95rem; }
         header a:hover { color: #F1E3BF; }
         nav.nav-left { display: flex; align-items: center; flex-wrap: wrap; }
-        nav.nav-left a:first-child { font-family: 'Source Serif 4', serif; font-size: 1.25rem; font-weight: 600;
-                                     letter-spacing: .01em; margin-right: 1.75rem; color: #FCFAF6; }
+        nav.nav-left .brand-link { font-family: 'Source Serif 4', serif; font-size: 1.25rem; font-weight: 600;
+                                     letter-spacing: .01em; margin-right: 1.75rem; color: #FCFAF6; display: inline-flex; align-items: center; gap: .55rem; }
+        nav.nav-left .brand-link:hover { color: #FCFAF6; }
+        .brand-icon { width: 22px; height: 22px; flex: 0 0 auto; display: block; }
         nav.nav-right { display: flex; align-items: center; gap: .9rem; margin-left: auto; }
         nav.nav-right a { margin-right: 0; }
         nav.nav-right button { background: transparent; color: #F7F4EE; font-weight: 500; border: 1px solid rgba(247,244,238,.35);
@@ -80,6 +82,8 @@
         input, select, textarea { font: inherit; padding: .65rem .75rem; border: 1px solid #C9C2B5; border-radius: var(--radius);
                                   background: #FFFDFC; color: var(--ink); width: 100%; }
         input:focus, select:focus, textarea:focus { outline: 2px solid rgba(200,155,60,.25); border-color: #A88A4A; }
+        .checkbox-row { display: inline-flex; align-items: center; gap: .6rem; font-weight: 400; color: var(--ink); }
+        .checkbox-row input[type="checkbox"] { width: 1rem; height: 1rem; margin: 0; padding: 0; flex: 0 0 auto; accent-color: #2C4A68; }
         textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
         button, .btn { cursor: pointer; font: inherit; background: var(--ink-soft); color: #FCFAF6; border: 1px solid var(--ink-soft);
                        border-radius: var(--radius); padding: .6rem 1rem; text-decoration: none; display: inline-block; font-weight: 500; }
@@ -232,6 +236,14 @@
 <body>
 <header>
     <nav class="nav-left">
+        <a href="{{ route('books.index') }}" class="brand-link" aria-label="Bookshelf home">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 4.5C5 3.67157 5.67157 3 6.5 3H19V17H6.5C5.67157 17 5 16.3284 5 15.5V4.5Z" stroke="#F1E3BF" stroke-width="1.5"/>
+                <path d="M5 15.5C5 14.6716 5.67157 14 6.5 14H19V20H6.5C5.67157 20 5 19.3284 5 18.5V15.5Z" stroke="#F1E3BF" stroke-width="1.5"/>
+                <path d="M8.5 7H15.5" stroke="#F1E3BF" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Bookshelf</span>
+        </a>
         <a href="{{ route('books.index') }}">Catalogo</a>
         <a href="{{ route('authors.index') }}">Autori</a>
 

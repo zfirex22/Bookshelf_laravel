@@ -8,8 +8,9 @@
         <label>Password
             <input type="password" name="password" required>
         </label>
-        <label style="display:flex; gap:.5rem; font-weight:400">
-            <input type="checkbox" name="remember"> Ricordami
+        <label class="checkbox-row">
+            <input type="checkbox" name="remember">
+            <span>Ricordami</span>
         </label>
         <button type="submit">Accedi</button>
     </form>
