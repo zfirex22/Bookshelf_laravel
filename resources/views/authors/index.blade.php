@@ -22,7 +22,7 @@
                     <a href="{{ route('authors.show', $author) }}" class="author-row-name">{{ $author->full_name }}</a>
                     <div class="author-row-meta">
                         @if ($author->nationality)
-                            <span class="book-badge">{{ $author->nationality }}</span>
+                            <span class="book-meta">Nazionalità: <span class="book-badge">{{ $author->nationality }}</span></span>
                         @endif
                         @if ($author->birth_year)
                             <span class="book-meta">Nato nel {{ $author->birth_year }}</span>

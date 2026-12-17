@@ -22,8 +22,8 @@
         @enderror
 
         <label>
-            Descrizione
-            <textarea name="description" rows="4">{{ old('description', $author->description) }}</textarea>
+            Descrizione (max 300 caratteri)
+            <textarea name="description" rows="4" maxlength="300">{{ old('description', $author->description) }}</textarea>
         </label>
         @error('description')
             <p class="error">{{ $message }}</p>

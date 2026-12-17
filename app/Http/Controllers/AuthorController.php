@@ -39,7 +39,7 @@ class AuthorController extends Controller
         $data = $request->validate([
             'first_name' => ['required', 'string', 'max:60'],
             'last_name' => ['required', 'string', 'max:60'],
-            'description' => ['nullable', 'string', 'max:2000'],
+            'description' => ['nullable', 'string', 'max:300'],
             'nationality' => ['nullable', 'string', 'max:40'],
             'birth_year' => ['nullable', 'integer', 'min:0', 'max:'.date('Y')],
             'icon' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -90,7 +90,7 @@ class AuthorController extends Controller
         $data = $request->validate([
             'first_name' => ['required', 'string', 'max:60'],
             'last_name' => ['required', 'string', 'max:60'],
-            'description' => ['nullable', 'string', 'max:2000'],
+            'description' => ['nullable', 'string', 'max:300'],
             'nationality' => ['nullable', 'string', 'max:40'],
             'birth_year' => ['nullable', 'integer', 'min:0', 'max:'.date('Y')],
             'icon' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],

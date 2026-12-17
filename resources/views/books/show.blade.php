@@ -30,7 +30,7 @@
                      nascondere un pulsante non protegge niente. --}}
                 @auth
                     @if ((int) $book->user_id === (int) auth()->id())
-                        <p style="margin-top:1rem">
+                        <div class="page-actions page-actions-left">
                             <a class="btn" href="{{ route('books.edit', $book) }}">Modifica</a>
 
                             {{-- Eliminare con un form, non con un link: una GET non deve modificare dati --}}
@@ -40,11 +40,11 @@
                                 @method('DELETE')
                                 <button type="submit" class="btn-danger">Elimina</button>
                             </form>
-                        </p>
+                        </div>
                     @endif
                 @endauth
 
-                <p><a href="{{ route('books.index') }}">Torna all'elenco</a></p>
+                <p class="back-link"><a href="{{ route('books.index') }}">Torna all'elenco</a></p>
             </div>
         </div>
     </section>

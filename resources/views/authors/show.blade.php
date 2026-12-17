@@ -12,7 +12,7 @@
             <div class="author-detail-identity">
                 <h2>{{ $author->full_name }}</h2>
                 @if ($author->nationality)
-                    <span class="book-badge">{{ $author->nationality }}</span>
+                    <p class="book-meta">Nazionalità: <span class="book-badge">{{ $author->nationality }}</span></p>
                 @endif
                 @if ($author->birth_year)
                     <p class="book-meta">Nato nel: {{ $author->birth_year }}</p>

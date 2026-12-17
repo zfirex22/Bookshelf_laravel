@@ -15,7 +15,8 @@
     @error('title') <span class="error">{{ $message }}</span> @enderror
 </label>
 
-<label>Autori <span class="required" title="Obbligatorio">*</span> (Ctrl/Cmd per sceglierne piu' di uno)
+<label>Autori <span class="required" title="Obbligatorio">*</span>
+    <span class="form-hint">Ctrl/Cmd per selezionare più autori.</span>
     @php
         $selected = old('author_ids', $book->exists ? $book->authors->pluck('id')->all() : []);
     @endphp
