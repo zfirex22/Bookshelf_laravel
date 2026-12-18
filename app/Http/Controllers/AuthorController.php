@@ -17,10 +17,14 @@ class AuthorController extends Controller
 
         $authors = Author::query()
             ->withCount('books')
-            ->when($q, fn ($query, $term) => $query->where(function ($qq) use ($term) {
-                $qq->where('first_name', 'like', "%{$term}%")
-                    ->orWhere('last_name', 'like', "%{$term}%");
-            }))
+            ->when($q, function ($query, string $term): void {
+                $like = '%'.mb_strtolower($term).'%';
+
+                $query->where(function ($qq) use ($like): void {
+                    $qq->whereRaw('LOWER(first_name) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(last_name) LIKE ?', [$like]);
+                });
+            })
             ->orderBy('last_name')
             ->orderBy('first_name')
             ->paginate(12)

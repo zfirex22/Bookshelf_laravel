@@ -2,16 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Loan;
 
 /**
  * Mass assignment: solo questi campi si possono riempire con
@@ -27,7 +26,7 @@ class Book extends Model
     protected function casts(): array
     {
         return [
-            'year'  => 'integer',
+            'year' => 'integer',
             'pages' => 'integer',
         ];
     }
@@ -51,7 +50,6 @@ class Book extends Model
         return $this->belongsToMany(Author::class);
     }
 
-
     // ---------------- Query scope ----------------
 
     /**
@@ -66,9 +64,14 @@ class Book extends Model
             return;
         }
 
-        $query->where(function (Builder $q) use ($term) {
-            $q->where('title', 'like', "%{$term}%")
-              ->orWhereHas('authors', fn (Builder $a) => $a->where('last_name', 'like', "%{$term}%"));
+        $like = '%'.mb_strtolower($term).'%';
+
+        $query->where(function (Builder $q) use ($like): void {
+            $q->whereRaw('LOWER(title) LIKE ?', [$like])
+                ->orWhereHas('authors', fn (Builder $a) => $a->where(function (Builder $authorQuery) use ($like): void {
+                    $authorQuery->whereRaw('LOWER(last_name) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(first_name) LIKE ?', [$like]);
+                }));
         });
     }
 
