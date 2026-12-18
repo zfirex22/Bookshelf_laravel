@@ -7,6 +7,10 @@ cd /var/www/html
 
 php artisan config:cache
 
+if [ ! -e public/storage ]; then
+    php artisan storage:link
+fi
+
 php artisan migrate --force
 
 php artisan db:seed --force
