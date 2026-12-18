@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-label="Copertina libro minimal">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3EEE6"/>
+      <stop offset="100%" stop-color="#E7E0D2"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#paper)"/>
+  <rect x="48" y="48" width="504" height="804" fill="none" stroke="#CFC6B4" stroke-width="2"/>
+  <rect x="78" y="78" width="444" height="744" fill="none" stroke="#D9D1C2" stroke-width="1"/>
+  <g fill="none" stroke="#8C8475" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M210 350h180v210c-30-18-60-18-90 0-30-18-60-18-90 0V350z"/>
+    <path d="M300 350v210"/>
+    <path d="M228 390h54M228 420h54M228 450h42"/>
+    <path d="M318 390h54M318 420h54M318 450h42"/>
+  </g>
+  <text x="300" y="640" font-family="Georgia, 'Times New Roman', serif" font-size="28" fill="#6F675A" text-anchor="middle" letter-spacing="4">BOOKSHELF</text>
+</svg>

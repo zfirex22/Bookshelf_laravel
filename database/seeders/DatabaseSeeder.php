@@ -18,5 +18,6 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->call(BookshelfSeeder::class);
+        $this->call(CatalogImagesSeeder::class);
     }
 }
