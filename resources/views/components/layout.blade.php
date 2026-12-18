@@ -315,8 +315,8 @@
             const form = document.getElementById('chat-form');
             const input = document.getElementById('chat-input');
             const messages = document.getElementById('chat-messages');
-            const askUrl = @json(route('assistant.ask'));
-            const confirmUrl = @json(route('assistant.confirm'));
+            const askUrl = @json(route('assistant.ask', absolute: false));
+            const confirmUrl = @json(route('assistant.confirm', absolute: false));
             const csrf = document.querySelector('meta[name="csrf-token"]').content;
             let pendingConfirm = false;
 
